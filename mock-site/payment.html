@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ขั้นตอนที่ 3/4 ชำระเงิน - Mock ThaiTicketMajor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-ttm-step="payment">
+  <div id="testBar" class="test-bar"></div>
+
+  <header class="ttm-topbar">
+    <div class="ttm-logo-area">
+      <a href="/zones.html" class="ttm-logo">
+        <span class="ttm-logo-badge">TTM</span>
+        <span>THAITICKET MAJOR</span>
+      </a>
+      <nav class="ttm-breadcrumb">
+        <span>หน้าแรก</span>
+        <span>&gt;</span>
+        <span>เลือกรอบการแสดง</span>
+        <span>&gt;</span>
+        <span class="active">การสั่งซื้อ &amp; ชำระเงิน</span>
+      </nav>
+    </div>
+    <div class="ttm-user-circle">ช</div>
+  </header>
+
+  <main class="ttm-main">
+    <div class="payment-card">
+      <div class="payment-banner">
+        <h2>ขั้นตอนที่ 3/4 — หน้าสรุปรายการและชำระเงิน</h2>
+        <p>บอทจะหยุดทำงานอัตโนมัติที่หน้านี้ เพื่อให้คุณตรวจสอบและชำระเงินด้วยตนเอง</p>
+      </div>
+      <div class="payment-body">
+        <div class="summary-row">
+          <span>งานแสดง</span>
+          <strong id="payEvent">จำเลยจุ๊บ Love at First Kiss</strong>
+        </div>
+        <div class="summary-row">
+          <span>รอบการแสดง</span>
+          <strong id="payShowtime">-</strong>
+        </div>
+        <div class="summary-row">
+          <span>โซนที่นั่ง</span>
+          <strong id="payZone">-</strong>
+        </div>
+        <div class="summary-row">
+          <span>เลขที่นั่ง</span>
+          <strong id="paySeats">-</strong>
+        </div>
+        <div class="summary-row">
+          <span>ยอดรวม</span>
+          <strong id="payTotal">-</strong>
+        </div>
+        <div class="summary-row">
+          <span>เวลาที่ล็อกที่นั่งสำเร็จ</span>
+          <strong id="payTime">-</strong>
+        </div>
+
+        <div class="payment-actions">
+          <a href="/zones.html" class="btn-confirm" style="text-align:center; text-decoration:none;">
+            กลับไปทดสอบใหม่
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ttm-footer">&copy; 2026 Mock ThaiTicketMajor (สำหรับทดสอบบอทในเครื่องเท่านั้น)</footer>
+
+  <script src="mock-state.js"></script>
+  <script>
+    MockTTM.renderTestBar("testBar");
+    const b = MockTTM.getBooking();
+    if (b) {
+      document.getElementById("payEvent").textContent = b.event;
+      document.getElementById("payShowtime").textContent = b.showtime;
+      document.getElementById("payZone").textContent = b.zone;
+      document.getElementById("paySeats").textContent = b.seats.join(", ");
+      document.getElementById("payTotal").textContent = `${b.totalPrice.toLocaleString()} THB`;
+      document.getElementById("payTime").textContent = b.bookedAt;
+    }
+  </script>
+</body>
+</html>

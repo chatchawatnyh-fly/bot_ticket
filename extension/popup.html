@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThaiTicket Helper Bot</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-group">
+        <span class="logo-dot"></span>
+        <div>
+          <h1>ThaiTicket Helper</h1>
+          <p class="subtitle">ช่วยเลือกโซน • เลือกที่นั่ง • เฝ้าที่นั่งหลุด</p>
+        </div>
+      </div>
+      <span id="statusBadge" class="badge badge-off">ปิดอยู่</span>
+    </header>
+
+    <section class="control-bar">
+      <button id="toggleBtn" class="btn-primary">เริ่มทำงาน (START)</button>
+      <button id="resetLogBtn" class="btn-ghost" title="ล้างประวัติการทำงาน">ล้าง Log</button>
+    </section>
+
+    <form id="settingsForm" class="form">
+      <div class="field">
+        <label for="showtimeKeyword">รอบการแสดง (คำค้นหา / เว้นว่างใช้รอบปัจจุบัน)</label>
+        <input
+          type="text"
+          id="showtimeKeyword"
+          placeholder="เช่น Sun 20 Dec 2026 19:30"
+        />
+      </div>
+
+      <div class="field">
+        <label for="zonePriority">ลำดับโซนที่ต้องการ (คั่นด้วยจุลภาค ,)</label>
+        <input
+          type="text"
+          id="zonePriority"
+          placeholder="เช่น A, B"
+        />
+        <small class="hint">บอทจะลองเข้าโซนแรกก่อน ถ้าเต็มหรือไม่มีที่นั่งว่างจะสลับไปโซนถัดไป</small>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="seatCount">จำนวนที่นั่ง</label>
+          <select id="seatCount">
+            <option value="1">1 ที่นั่ง</option>
+            <option value="2">2 ที่นั่ง</option>
+            <option value="3">3 ที่นั่ง</option>
+            <option value="4">4 ที่นั่ง</option>
+            <option value="5">5 ที่นั่ง</option>
+            <option value="6">6 ที่นั่ง</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="preferredRows">แถวที่ต้องการ (ไม่บังคับ)</label>
+          <input
+            type="text"
+            id="preferredRows"
+            placeholder="เช่น Q, P, N"
+          />
+        </div>
+      </div>
+
+      <div class="toggles">
+        <label class="toggle-item">
+          <input type="checkbox" id="adjacentSeats" />
+          <span>เน้นที่นั่งติดกัน (สำหรับ 2 ที่นั่งขึ้นไป)</span>
+        </label>
+
+        <label class="toggle-item">
+          <input type="checkbox" id="autoConfirm" />
+          <span>กดปุ่ม "ยืนยันที่นั่ง" อัตโนมัติ และหยุดที่หน้าชำระเงิน</span>
+        </label>
+
+        <label class="toggle-item">
+          <input type="checkbox" id="autoRefresh" />
+          <span>เปิดระบบ Auto-refresh เฝ้าที่นั่งหลุด</span>
+        </label>
+
+        <label class="toggle-item">
+          <input type="checkbox" id="soundAlert" />
+          <span>ส่งเสียงแจ้งเตือนเมื่อถึงหน้าชำระเงิน</span>
+        </label>
+      </div>
+
+      <div class="field" id="refreshIntervalGroup">
+        <label for="refreshIntervalMs">หน่วงเวลารีเฟรช (มิลลิวินาที)</label>
+        <input
+          type="number"
+          id="refreshIntervalMs"
+          min="800"
+          max="30000"
+          step="100"
+        />
+        <small class="hint">แนะนำ 1500–3000 ms เพื่อไม่ให้โหลดถี่เกินไป</small>
+      </div>
+
+      <button type="submit" class="btn-save">บันทึกการตั้งค่า</button>
+    </form>
+
+    <section class="log-box">
+      <div class="log-header">
+        <span>สถานะล่าสุด</span>
+        <span id="currentStepLabel" class="step-label">-</span>
+      </div>
+      <ul id="logList" class="log-list">
+        <li class="log-empty">ยังไม่มีประวัติการทำงาน</li>
+      </ul>
+    </section>
+
+    <footer class="footer-note">
+      * ล็อกอิน ผ่านคิว/CAPTCHA และชำระเงินด้วยตนเองเสมอ
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

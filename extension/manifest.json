@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "ThaiTicket Helper Bot",
+  "version": "1.0.0",
+  "description": "ผู้ช่วยเลือกโซน เลือกที่นั่งว่าง เฝ้าที่นั่งหลุด และกดยืนยันที่นั่งสำหรับ ThaiTicketMajor (หยุดที่หน้าชำระเงิน)",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.thaiticketmajor.com/*",
+    "http://localhost:3456/*",
+    "http://127.0.0.1:3456/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ThaiTicket Helper Bot",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.thaiticketmajor.com/*",
+        "http://localhost:3456/*",
+        "http://127.0.0.1:3456/*"
+      ],
+      "js": ["content.js"],
+      "css": ["hud.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

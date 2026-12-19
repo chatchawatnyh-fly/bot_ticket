@@ -1,0 +1,119 @@
+#ttm-helper-hud {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  width: 280px;
+  background: rgba(15, 17, 23, 0.94);
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  font-family: "Segoe UI", "Prompt", system-ui, -apple-system, sans-serif;
+  font-size: 12.5px;
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+#ttm-helper-hud.hud-success {
+  border-color: #10b981;
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.35);
+}
+
+#ttm-helper-hud.hud-warning {
+  border-color: #f59e0b;
+  box-shadow: 0 12px 32px rgba(245, 158, 11, 0.35);
+}
+
+.ttm-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  background: rgba(30, 41, 59, 0.85);
+  border-bottom: 1px solid #2e3446;
+}
+
+.ttm-hud-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.ttm-hud-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.ttm-hud-dot.on {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.ttm-hud-dot.warn {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.ttm-hud-btn {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: #e11d48;
+}
+
+.ttm-hud-btn.running {
+  background: #475569;
+}
+
+.ttm-hud-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ttm-hud-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.ttm-hud-row strong {
+  color: #f8fafc;
+  font-weight: 600;
+  text-align: right;
+}
+
+.ttm-hud-msg {
+  margin-top: 2px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #1e293b;
+  color: #e2e8f0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ttm-hud-msg.success {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+.ttm-hud-msg.warning {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}

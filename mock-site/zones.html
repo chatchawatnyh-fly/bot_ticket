@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ขั้นตอนที่ 1/4 เลือกรอบ & โซนการแสดง - Mock ThaiTicketMajor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-ttm-step="zones">
+  <div id="testBar" class="test-bar"></div>
+
+  <header class="ttm-topbar">
+    <div class="ttm-logo-area">
+      <a href="/zones.html" class="ttm-logo">
+        <span class="ttm-logo-badge">TTM</span>
+        <span>THAITICKET MAJOR</span>
+      </a>
+      <nav class="ttm-breadcrumb">
+        <span class="active">หน้าแรก</span>
+        <span>&gt;</span>
+        <span class="active">เลือกรอบการแสดง</span>
+        <span>&gt;</span>
+        <span>การสั่งซื้อ</span>
+      </nav>
+    </div>
+    <div class="ttm-user-circle">ช</div>
+  </header>
+
+  <section class="ttm-hero">
+    <div class="ttm-step-box">
+      <div class="ttm-step-label">ขั้นตอนที่</div>
+      <div class="ttm-step-num">1/4</div>
+      <div class="ttm-step-label">เลือกรอบ &amp;<br />โซนการแสดง</div>
+    </div>
+    <div class="ttm-event-info">
+      <div class="ttm-poster">Love at First Kiss</div>
+      <div>
+        <h1 class="ttm-event-title">จำเลยจุ๊บ Love at First Kiss</h1>
+        <div class="ttm-showtime-row">
+          <span>รอบการแสดง</span>
+          <select id="rdId" name="rdId" data-ttm="showtime" class="ttm-select">
+            <option value="20261220-1930">Sun 20 Dec 2026 19:30</option>
+            <option value="20261221-1930">Mon 21 Dec 2026 19:30</option>
+          </select>
+          <button class="ttm-btn-white" type="button" onclick="window.location.reload()">ที่นั่งว่าง</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="ttm-main">
+    <p class="zones-subtitle">กรุณาคลิกที่ภาพเพื่อเลือกโซนที่นั่ง</p>
+
+    <div class="zones-layout">
+      <div class="stage-map">
+        <div class="stage-bar">STAGE</div>
+
+        <button id="zoneBtnA" class="zone-block zone-a" data-zone="A" type="button">
+          <div class="zone-halves">
+            <div class="zone-half"></div>
+            <div></div>
+            <div class="zone-half"></div>
+          </div>
+          <div class="zone-label-overlay">
+            <span>A</span>
+            <span id="zoneACount" class="zone-count-tag">กำลังตรวจสอบ...</span>
+          </div>
+        </button>
+
+        <button id="zoneBtnB" class="zone-block zone-b" data-zone="B" type="button">
+          <div class="zone-halves">
+            <div class="zone-half"></div>
+            <div></div>
+            <div class="zone-half"></div>
+          </div>
+          <div class="zone-label-overlay">
+            <span>B</span>
+            <span id="zoneBCount" class="zone-count-tag">กำลังตรวจสอบ...</span>
+          </div>
+        </button>
+      </div>
+
+      <aside class="pricing-card">
+        <div class="pricing-poster">
+          <h3>จำเลยจุ๊บ<br />Love at First Kiss</h3>
+          <p>SUNDAY, 20 DECEMBER 2026</p>
+        </div>
+        <div class="pricing-body">
+          <div class="pricing-heading">PRICING</div>
+          <div class="price-row">
+            <span class="price-swatch" style="background:#f5ce47;"></span>
+            <span>2,500 THB</span>
+          </div>
+          <div class="price-row">
+            <span class="price-swatch" style="background:#d99b66;"></span>
+            <span>2,000 THB</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="ttm-footer">&copy; 2026 Mock ThaiTicketMajor (สำหรับทดสอบบอทในเครื่องเท่านั้น)</footer>
+
+  <script src="mock-state.js"></script>
+  <script>
+    MockTTM.renderTestBar("testBar");
+
+    const showtimeEl = document.getElementById("rdId");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("showtime")) {
+      showtimeEl.value = params.get("showtime");
+    }
+
+    function setupZone(zone, btnId, countId) {
+      const seats = MockTTM.getAvailableSeatsForZone(zone);
+      const btn = document.getElementById(btnId);
+      const countEl = document.getElementById(countId);
+
+      btn.setAttribute("data-available", String(seats.length));
+      if (seats.length === 0) {
+        btn.classList.add("sold-out");
+        countEl.textContent = "เต็ม (0 ที่นั่ง)";
+      } else {
+        countEl.textContent = `ว่าง ${seats.length} ที่นั่ง`;
+      }
+
+      btn.addEventListener("click", () => {
+        const showtimeText = showtimeEl.options[showtimeEl.selectedIndex].text;
+        const url = `/seats.html?zone=${encodeURIComponent(zone)}&showtime=${encodeURIComponent(showtimeText)}`;
+        window.location.href = url;
+      });
+    }
+
+    setupZone("A", "zoneBtnA", "zoneACount");
+    setupZone("B", "zoneBtnB", "zoneBCount");
+  </script>
+</body>
+</html>

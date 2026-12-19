@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ขั้นตอนที่ 2/4 เลือกที่นั่ง - Mock ThaiTicketMajor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-ttm-step="seats">
+  <div id="testBar" class="test-bar"></div>
+
+  <header class="ttm-topbar">
+    <div class="ttm-logo-area">
+      <a href="/zones.html" class="ttm-logo">
+        <span class="ttm-logo-badge">TTM</span>
+        <span>THAITICKET MAJOR</span>
+      </a>
+      <nav class="ttm-breadcrumb">
+        <span class="active">หน้าแรก</span>
+        <span>&gt;</span>
+        <span class="active">เลือกรอบการแสดง</span>
+        <span>&gt;</span>
+        <span>การสั่งซื้อ</span>
+      </nav>
+    </div>
+    <div class="ttm-user-circle">ช</div>
+  </header>
+
+  <section class="ttm-hero">
+    <div class="ttm-step-box">
+      <div class="ttm-step-label">ขั้นตอนที่</div>
+      <div class="ttm-step-num">2/4</div>
+      <div class="ttm-step-label">เลือกที่นั่ง</div>
+    </div>
+    <div class="ttm-event-info">
+      <div>
+        <h1 class="ttm-event-title">จำเลยจุ๊บ Love at First Kiss</h1>
+        <div>รอบการแสดง : <span id="heroShowtime">Sun 20 Dec 2026 19:30</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="ttm-main">
+    <div class="seats-legend">
+      <div class="legend-item"><span class="dot-yellow"></span> <span id="legendPrice">2,500</span></div>
+      <div class="legend-item"><span class="dot-green">✓</span> ที่นั่งที่เลือก</div>
+      <div class="legend-item"><span class="dot-red">⊘</span> ที่นั่งไม่ว่าง</div>
+    </div>
+
+    <div class="seats-layout">
+      <div>
+        <div class="stage-arc-wrap">
+          <div class="stage-arc"></div>
+          <div class="stage-arc-label">STAGE</div>
+        </div>
+        <div id="seatGrid" class="seat-grid"></div>
+      </div>
+
+      <aside class="summary-card">
+        <div class="summary-header">รายละเอียดการจอง</div>
+        <div class="summary-body">
+          <div class="summary-minimap">
+            <div class="minimap-stage">STAGE</div>
+            <div class="minimap-zone" id="minimapZone"></div>
+          </div>
+
+          <div class="summary-row">
+            <span>รอบการแสดง</span>
+            <strong id="summaryShowtime">Sun 20 Dec 2026 19:30</strong>
+          </div>
+          <div class="summary-row">
+            <span>โซนที่นั่ง</span>
+            <strong id="summaryZone" data-ttm="current-zone">A</strong>
+          </div>
+          <div class="summary-row">
+            <span>สถานะ</span>
+            <span class="status-available" id="summaryStatus">AVAILABLE</span>
+          </div>
+          <div class="summary-row">
+            <span>ราคาบัตร</span>
+            <strong id="summaryPrice">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>จำนวนที่นั่ง</span>
+            <strong id="summaryCount">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>เลขที่นั่ง</span>
+            <strong id="summarySeats">-</strong>
+          </div>
+
+          <button id="booknow" data-ttm="confirm-seat" class="btn-confirm" disabled>ยืนยันที่นั่ง</button>
+          <a href="/zones.html" data-ttm="back-zones" class="back-link">&lt; เลือกโซนอื่น</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="ttm-footer">&copy; 2026 Mock ThaiTicketMajor (สำหรับทดสอบบอทในเครื่องเท่านั้น)</footer>
+
+  <script src="mock-state.js"></script>
+  <script>
+    MockTTM.renderTestBar("testBar");
+
+    const params = new URLSearchParams(window.location.search);
+    const zone = (params.get("zone") || "A").toUpperCase();
+    const showtime = params.get("showtime") || "Sun 20 Dec 2026 19:30";
+    const unitPrice = MockTTM.ZONE_PRICES[zone] || 2500;
+    const availableSet = new Set(MockTTM.getAvailableSeatsForZone(zone));
+    const selectedSeats = new Set();
+
+    document.getElementById("heroShowtime").textContent = showtime;
+    document.getElementById("summaryShowtime").textContent = showtime;
+    document.getElementById("summaryZone").textContent = zone;
+    document.getElementById("legendPrice").textContent = unitPrice.toLocaleString();
+    document.getElementById("minimapZone").style.background = zone === "B" ? "#d99b66" : "#f5ce47";
+
+    if (availableSet.size === 0) {
+      const st = document.getElementById("summaryStatus");
+      st.textContent = "SOLD OUT";
+      st.style.borderColor = "#dc2626";
+      st.style.color = "#dc2626";
+    }
+
+    const rows = ["X", "W", "V", "T", "S", "R", "Q", "P", "N", "M", "L"];
+    const seatGrid = document.getElementById("seatGrid");
+    const confirmBtn = document.getElementById("booknow");
+
+    function updateSummary() {
+      const list = Array.from(selectedSeats);
+      document.getElementById("summaryCount").textContent = list.length ? String(list.length) : "-";
+      document.getElementById("summarySeats").textContent = list.length ? list.join(", ") : "-";
+      document.getElementById("summaryPrice").textContent = list.length
+        ? `${(list.length * unitPrice).toLocaleString()} THB`
+        : "-";
+      confirmBtn.disabled = list.length === 0;
+    }
+
+    rows.forEach((row) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = "seat-row";
+
+      const label = document.createElement("span");
+      label.className = "row-label";
+      label.textContent = row;
+      rowEl.appendChild(label);
+
+      for (let num = 1; num <= 26; num++) {
+        if (num === 14) {
+          const gap = document.createElement("div");
+          gap.className = "aisle-gap";
+          rowEl.appendChild(gap);
+        }
+
+        const seatCode = `${row}-${String(num).padStart(2, "0")}`;
+        const isAvailable = availableSet.has(seatCode);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "seat " + (isAvailable ? "available" : "unavailable");
+        btn.setAttribute("data-row", row);
+        btn.setAttribute("data-seat", String(num));
+        btn.setAttribute("title", seatCode);
+        btn.textContent = isAvailable ? String(num).padStart(2, "0") : "⊘";
+
+        if (isAvailable) {
+          btn.addEventListener("click", () => {
+            if (selectedSeats.has(seatCode)) {
+              selectedSeats.delete(seatCode);
+              btn.classList.remove("selected");
+              btn.classList.add("available");
+              btn.textContent = String(num).padStart(2, "0");
+            } else if (selectedSeats.size < 6) {
+              selectedSeats.add(seatCode);
+              btn.classList.remove("available");
+              btn.classList.add("selected");
+              btn.textContent = "✓";
+            }
+            updateSummary();
+          });
+        } else {
+          btn.disabled = true;
+        }
+
+        rowEl.appendChild(btn);
+      }
+
+      seatGrid.appendChild(rowEl);
+    });
+
+    confirmBtn.addEventListener("click", () => {
+      const list = Array.from(selectedSeats);
+      if (!list.length) return;
+      MockTTM.saveBooking({
+        event: "จำเลยจุ๊บ Love at First Kiss",
+        showtime,
+        zone,
+        seats: list,
+        totalPrice: list.length * unitPrice,
+        bookedAt: new Date().toLocaleTimeString("th-TH")
+      });
+      window.location.href = "/payment.html";
+    });
+  </script>
+</body>
+</html>
